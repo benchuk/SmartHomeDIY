@@ -1,0 +1,144 @@
+(footprint "C2"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "C2"
+		(at 3 0 0)
+		(layer "F.SilkS")
+		(uuid "31d34a1b-05a5-4926-98d3-d258a60bfc21")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "10uF"
+		(at 0 3 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "862f3bfe-d2e3-4da5-82de-6413824f675d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "01a19d29-8bd1-41c0-b907-c80102cde092")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "57805ab7-6ae5-482c-ae97-7e408f061e0f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Supplier Part Number" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0ae7ddc4-6d4f-dfe4-3048-1dfc321fe424")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "GRM21BR61A106KE19L"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0523bc20-35a6-9b21-6629-7a226953a6dd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.68 -0.95)
+		(end 1.68 0.95)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c6848a0c-cd3b-4fd9-8cc1-76d290acdc0a")
+	)
+	(fp_line
+		(start -1.625 -1.1)
+		(end -1.625 1.1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "d4efdaaf-74e3-44b6-acf7-9a327e909ddb")
+	)
+	(fp_line
+		(start -1.625 1.1)
+		(end 0.9125 1.1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "fcbff293-5695-4066-810a-a32006dfbb7b")
+	)
+	(fp_line
+		(start 0.9125 -1.1)
+		(end -1.625 -1.1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "98f74e61-d60a-485c-ba52-839b481e9d17")
+	)
+	(pad "1" smd rect
+		(at -0.9125 0)
+		(size 1.025 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4cd0d780-603b-ca40-73a6-bd0078ee5040")
+	)
+	(pad "2" smd rect
+		(at 0.9125 0)
+		(size 1.025 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2ba33d40-7d97-87ff-3074-2d4221801d7d")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../models/C0805.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

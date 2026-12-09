@@ -1,0 +1,7 @@
+{
+  "source": "First Wokwi run before browser reload",
+  "virtual_gpio4_initial_high_until_us": 179593.88,
+  "source_vcd_replaced_by_final_smoke_recording": true,
+  "physical_powerup_verified": false,
+  "note": "Virtual initial pin state differs between fresh and restarted simulations; verify physical reset/startup separately."
+}

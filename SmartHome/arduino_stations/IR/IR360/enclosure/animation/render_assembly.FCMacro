@@ -1,0 +1,64 @@
+"""Render a short assembly animation from the saved, checked FreeCAD enclosure.
+Run from the FreeCAD Python console or Macro dialog. Source CAD is never modified.
+"""
+import json,math,traceback
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+from pivy import coin
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'animation';FRAMES=OUT/'frames';FRAMES.mkdir(exist_ok=True)
+SETTINGS=json.loads((OUT/'settings.json').read_text())
+
+def run():
+    source_path=str(ROOT/'IR360-Enclosure.FCStd')
+    source=next((d for d in App.listDocuments().values() if d.FileName==source_path),None)
+    if source is None:source=App.openDocument(source_path)
+    doc=App.newDocument('IR360_Assembly_Animation');doc.Label='IR360 — PCB insertion and lid closure'
+    def clone(src,name):
+        obj=doc.addObject('Part::Feature',name);obj.Shape=src.Shape.copy()
+        obj.ViewObject.ShapeColor=src.ViewObject.ShapeColor
+        obj.ViewObject.LineColor=(.12,.15,.18)
+        obj.ViewObject.DisplayMode='Flat Lines';obj.ViewObject.Deviation=.12
+        return obj
+    base=clone(source.getObject('Base'),'Base')
+    lid=clone(source.getObject('Lid'),'Lid')
+    pcb=[clone(o,'PCB_'+o.Name) for o in source.getObject('PCBReference').Group]
+    doc.recompute();view=Gui.activeDocument().activeView();view.viewAxonometric()
+    Gui.updateGui()
+    coin_camera=view.getCameraNode()
+    backwards=App.Vector(1,-1,0.9);backwards.normalize()
+    coin_camera.nearDistance.setValue(.1);coin_camera.farDistance.setValue(1000)
+    coin_camera.focalDistance.setValue(250)
+    def ease(t):
+        t=max(0,min(1,t));return t*t*(3-2*t)
+    def render(t,path):
+        pcb_z=43*(1-ease((t-1.4)/3.6))
+        lid_x=83*(1-ease((t-6)/2.8))
+        lid_z=45*(1-ease((t-9)/3))
+        for o in pcb:o.Placement.Base=App.Vector(0,0,pcb_z)
+        lid.Placement.Base=App.Vector(lid_x,0,lid_z)
+        zoom=ease((t-5.5)/7)
+        target=(30*(1-zoom),0,35*(1-zoom)+14*zoom)
+        doc.recompute();Gui.updateGui()
+        coin_camera.position.setValue(target[0]+backwards.x*250,target[1]+backwards.y*250,target[2]+backwards.z*250)
+        coin_camera.pointAt(coin.SbVec3f(*target),coin.SbVec3f(0,0,1))
+        coin_camera.height.setValue(158*(1-zoom)+102*zoom)
+        Gui.updateGui()
+        view.saveImage(str(path),SETTINGS['width'],SETTINGS['height'],'White')
+    for t,name in [(0,'preview-start.png'),(5.8,'preview-pcb-seated.png'),(13.9,'preview-closed.png')]:
+        render(t,OUT/name)
+    if SETTINGS['preview_only']:
+        (OUT/'preview-ready.json').write_text(json.dumps({'status':'ready','frames':3}))
+        return
+    total=int(SETTINGS['fps']*SETTINGS['duration_seconds'])
+    for i in range(total):
+        render(i/SETTINGS['fps'],FRAMES/f'frame-{i:04d}.png')
+        if i%24==0:
+            (OUT/'progress.json').write_text(json.dumps({'frame':i+1,'total':total}))
+    (OUT/'progress.json').write_text(json.dumps({'frame':total,'total':total,'status':'complete'}))
+    (OUT/'render-complete.json').write_text(json.dumps({'frames':total,**SETTINGS},indent=2))
+try:run()
+except Exception:
+    (OUT/'render-error.txt').write_text(traceback.format_exc())
+    raise

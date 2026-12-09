@@ -1,0 +1,37 @@
+name: IR360 diagnostic smoke test
+version: 1
+author: IR360
+steps:
+  - wait-serial: 'IR360 SIM READY rx=GPIO3 tx=GPIO4'
+  - wait-serial: 'STATUS requestedPower=OFF temperature=24 rx=0 tx=0 rejected=0 captured=NO txIdle=YES'
+  - write-serial: "replay\n"
+  - wait-serial: 'REJECT no captured NEC frame'
+  - write-serial: "temp 31\n"
+  - wait-serial: 'REJECT temperature must be an integer 16..30'
+  - write-serial: "on\n"
+  - wait-serial: 'STATUS requestedPower=ON temperature=24'
+  - delay: 500ms
+  - write-serial: "temp 26\n"
+  - wait-serial: 'STATUS requestedPower=ON temperature=26'
+  - delay: 500ms
+  - write-serial: "tx\ntx\n"
+  - wait-serial: 'TX_END'
+  - wait-serial: 'REJECT cooldown'
+  - delay: 500ms
+  - set-control:
+      part-id: send
+      name: pressed
+      value: 1
+  - delay: 60ms
+  - set-control:
+      part-id: send
+      name: pressed
+      value: 0
+  - wait-serial: 'TX_BEGIN source=BUTTON'
+  - delay: 500ms
+  - write-serial: "off\n"
+  - wait-serial: 'STATUS requestedPower=OFF temperature=26'
+  - expect-pin:
+      part-id: esp
+      name: '4'
+      value: 0

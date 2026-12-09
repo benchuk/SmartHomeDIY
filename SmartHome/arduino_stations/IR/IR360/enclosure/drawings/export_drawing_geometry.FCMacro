@@ -1,0 +1,25 @@
+"""Read-only extraction of orthographic and section geometry from native CAD."""
+import FreeCAD as App, Part, TechDraw, json, traceback, hashlib
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'drawings/evidence'
+try:
+    file=str(ROOT/'IR360-Enclosure.FCStd')
+    doc=next((d for d in App.listDocuments().values() if d.FileName==file),None)
+    if doc is None:doc=App.openDocument(file)
+    result={'cad_sha256':hashlib.sha256(Path(file).read_bytes()).hexdigest(),'units':'mm','views':{},'sections':{}}
+    def edges(shape):
+        return [[[p.x,p.y,p.z] for p in edge.discretize(Deflection=0.015)] for edge in shape.Edges]
+    for part in ['Base','Lid']:
+        shape=doc.getObject(part).Shape
+        b=shape.BoundBox
+        result[part]={'valid':shape.isValid(),'solids':len(shape.Solids),'bbox':[b.XMin,b.YMin,b.ZMin,b.XMax,b.YMax,b.ZMax],'volume':shape.Volume}
+        for view,direction in [('top',(0,0,1)),('front',(0,-1,0)),('iso',(1,-1,1)),('bottom',(0,0,-1))]:
+            projected=TechDraw.project(shape,App.Vector(*direction))
+            result['views'][part+'_'+view]=[edges(s) for s in projected]
+        result['sections'][part]=[[[[p.x,p.z] for p in edge.discretize(Deflection=.015)] for edge in w.Edges] for w in shape.slice(App.Vector(0,1,0),0)]
+    (OUT/'cad-geometry.json').write_text(json.dumps(result))
+    (OUT/'export-complete.txt').write_text('CAD projections and section geometry exported without modifying source CAD.\n')
+except Exception:
+    (OUT/'export-error.txt').write_text(traceback.format_exc())
+    raise

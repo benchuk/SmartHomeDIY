@@ -1,0 +1,45 @@
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd6100,len:0x420
+load:0x403ce000,len:0x90c
+load:0x403d0000,len:0x2370
+entry 0x403ce000
+IR360 SIM READY rx=GPIO3 tx=GPIO4
+PROFILE: DEMO_NEC_ONLY - not Electra or another real AC protocol
+Eight amber LEDs show common activity; they do not model MOSFET current or IR optics.
+COMMANDS: status | on | off | temp 16..30 | plus | minus | tx | replay | clear | help
+REMOTE: click any key to capture NEC; REPLAY button retransmits the last captured frame.
+BUTTONS: green=send demo frame; blue=replay captured frame.
+LIMITS: requested state is local intent, not an acknowledgement from an AC.
+STATUS requestedPower=OFF temperature=24 rx=0 tx=0 rejected=0 captured=NO txIdle=YES
+REJECT no captured NEC frame; click a remote button first
+REJECT temperature must be an integer 16..30
+STATUS requestedPower=OFF temperature=24 rx=0 tx=0 rejected=2 captured=NO txIdle=YES
+TX_BEGIN source=DEMO_POWER address=0x0042 command=0x11 carrierHz=38000 duty=33 repeats=0
+TX_END durationUs=70520 idle=LOW
+STATUS requestedPower=ON temperature=24 rx=0 tx=1 rejected=2 captured=NO txIdle=YES
+TX_BEGIN source=DEMO_TEMPERATURE address=0x0042 command=0x4A carrierHz=38000 duty=33 repeats=0
+TX_END durationUs=69973 idle=LOW
+STATUS requestedPower=ON temperature=26 rx=0 tx=2 rejected=2 captured=NO txIdle=YES
+REJECT temperature must be an integer 16..30
+STATUS requestedPower=ON temperature=26 rx=0 tx=2 rejected=3 captured=NO txIdle=YES
+TX_BEGIN source=DEMO_TEST address=0x0042 command=0x55 carrierHz=38000 duty=33 repeats=0
+TX_END durationUs=70135 idle=LOW
+REJECT cooldown: wait 350ms after previous transmission
+STATUS requestedPower=ON temperature=26 rx=0 tx=3 rejected=4 captured=NO txIdle=YES
+TX_BEGIN source=DEMO_TEMPERATURE address=0x0042 command=0x40 carrierHz=38000 duty=33 repeats=0
+TX_END durationUs=69973 idle=LOW
+STATUS requestedPower=ON temperature=16 rx=0 tx=4 rejected=4 captured=NO txIdle=YES
+REJECT temperature must be an integer 16..30
+STATUS requestedPower=ON temperature=16 rx=0 tx=4 rejected=5 captured=NO txIdle=YES
+RX protocol=NEC address=0x0000 command=0xE2 captured=YES
+TX_BEGIN source=REPLAY address=0x0000 command=0xE2 carrierHz=38000 duty=33 repeats=0
+TX_END durationUs=70056 idle=LOW
+TX_BEGIN source=BUTTON address=0x0042 command=0x55 carrierHz=38000 duty=33 repeats=0
+TX_END durationUs=69973 idle=LOW
+TX_BEGIN source=DEMO_POWER address=0x0042 command=0x10 carrierHz=38000 duty=33 repeats=0
+TX_END durationUs=69946 idle=LOW
+STATUS requestedPower=OFF temperature=16 rx=1 tx=7 rejected=5 captured=YES txIdle=YES

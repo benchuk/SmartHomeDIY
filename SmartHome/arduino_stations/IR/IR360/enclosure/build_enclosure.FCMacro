@@ -1,0 +1,269 @@
+# -*- coding: utf-8 -*-
+"""Generate IR360 enclosure, editable FreeCAD booleans, STEP and print-oriented STLs.
+Open/run this macro in FreeCAD. All dimensions are millimetres.
+"""
+import json, math, os, traceback
+from pathlib import Path
+import FreeCAD as App
+import Part
+import MeshPart
+import FreeCADGui as Gui
+
+ROOT = Path(os.environ.get('IR360_ENCLOSURE_DIR', globals().get('__file__', str(Path.cwd()/'enclosure/build_enclosure.FCMacro')))).resolve()
+if ROOT.suffix: ROOT=ROOT.parent
+OUT=ROOT/'exports'; OUT.mkdir(exist_ok=True)
+EVIDENCE=ROOT/'evidence'; EVIDENCE.mkdir(exist_ok=True)
+P=json.loads((ROOT/'parameters.json').read_text())
+PCB=json.loads((ROOT/'pcb-input.json').read_text())
+V=App.Vector
+
+def build():
+    if 'IR360_Enclosure' in App.listDocuments(): App.closeDocument('IR360_Enclosure')
+    (EVIDENCE/'validation.json').unlink(missing_ok=True)
+    if (EVIDENCE/'build-error.txt').exists():
+        (EVIDENCE/'build-error.txt').replace(EVIDENCE/'build-error.previous.txt')
+    doc=App.newDocument('IR360_Enclosure')
+    doc.Label='IR360 — printable enclosure Rev A'
+    construction=doc.addObject('App::DocumentObjectGroup','Construction')
+    construction.Label='Construction — editable native CAD features'
+    refs=doc.addObject('App::DocumentObjectGroup','PCBReference')
+    refs.Label='PCB reference — simplified component envelopes'
+    dimensions=doc.addObject('Spreadsheet::Sheet','Dimensions')
+    dimensions.Label='Dimensions (mm) — source: parameters.json'
+    dimensions.set('A1','Parameter'); dimensions.set('B1','Millimetres')
+    values=dict(P)
+    values['outer_radius']=P['outer_diameter']/2
+    values['inner_radius']=values['outer_radius']-P['wall_thickness']
+    values['pcb_bottom']=P['floor_thickness']+P['pcb_standoff_height']
+    values['pcb_top']=values['pcb_bottom']+P['pcb_thickness']
+    values['led_axis_z']=values['pcb_top']+P['led_axis_above_pcb']
+    values['boss_circle']=values['inner_radius']-P['lid_boss_diameter']/2+P['lid_boss_wall_overlap']
+    values['lid_top']=P['base_height']+P['lid_thickness']
+    values['lip_outer_radius']=values['inner_radius']-P['lid_radial_clearance']
+    values['lip_inner_radius']=values['lip_outer_radius']-P['lid_lip_thickness']
+    cells={}
+    for row,(name,value) in enumerate(values.items(),2):
+        dimensions.set(f'A{row}',name);dimensions.set(f'B{row}',f'{value} mm')
+        dimensions.setAlias(f'B{row}',name);cells[name]=f'B{row}'
+    for name,formula in {
+        'outer_radius':'outer_diameter / 2', 'inner_radius':'outer_radius - wall_thickness',
+        'pcb_bottom':'floor_thickness + pcb_standoff_height','pcb_top':'pcb_bottom + pcb_thickness',
+        'led_axis_z':'pcb_top + led_axis_above_pcb',
+        'boss_circle':'inner_radius - lid_boss_diameter / 2 + lid_boss_wall_overlap',
+        'lid_top':'base_height + lid_thickness',
+        'lip_outer_radius':'inner_radius - lid_radial_clearance',
+        'lip_inner_radius':'lip_outer_radius - lid_lip_thickness',
+    }.items():dimensions.set(cells[name],'='+formula)
+    dimensions.setColumnWidth('A',260);dimensions.setColumnWidth('B',120)
+    dimensions.setStyle('A1:B1','bold','add')
+    doc.recompute()
+    def expr(obj,prop,formula):obj.setExpression(prop,formula)
+    def cylinder(name,radius,height,point=(0,0,0),direction=(0,0,1),r_expr=None,h_expr=None,z_expr=None):
+        o=doc.addObject('Part::Cylinder',name);o.Radius=radius;o.Height=height
+        o.Placement=App.Placement(V(*point),App.Rotation(V(0,0,1),V(*direction)))
+        if r_expr:expr(o,'Radius',r_expr)
+        if h_expr:expr(o,'Height',h_expr)
+        if z_expr:expr(o,'Placement.Base.z',z_expr)
+        construction.addObject(o);return o
+    def box(name,size,point,angle=0):
+        o=doc.addObject('Part::Box',name);o.Length=size[0];o.Width=size[1];o.Height=size[2]
+        o.Placement=App.Placement(V(*point),App.Rotation(V(0,0,1),angle))
+        construction.addObject(o);return o
+    def feature(name,shape,group=construction,color=None):
+        o=doc.addObject('Part::Feature',name);o.Shape=shape;group.addObject(o)
+        if color:o.ViewObject.ShapeColor=color
+        return o
+    def union(name,objects):
+        o=doc.addObject('Part::MultiFuse',name);o.Shapes=objects;o.Refine=True;construction.addObject(o);return o
+    def cut(name,base,tool):
+        o=doc.addObject('Part::Cut',name);o.Base=base;o.Tool=tool;o.Refine=True;construction.addObject(o);return o
+    outer=cylinder('OuterShell',values['outer_radius'],P['base_height'],r_expr='Dimensions.outer_radius',h_expr='Dimensions.base_height')
+    cavity=cylinder('InteriorCavity',values['inner_radius'],P['base_height']+1,(0,0,P['floor_thickness']),
+        r_expr='Dimensions.inner_radius',h_expr='Dimensions.base_height + 1 mm',z_expr='Dimensions.floor_thickness')
+    shell=cut('HollowShell',outer,cavity)
+    supports=[]; holes=[]; boss_points=[]
+    for i,hole in enumerate(PCB['mounting_holes'],1):
+        x,y=hole['x'],hole['y']
+        supports.append(cylinder(f'PCBPost{i}',P['pcb_post_diameter']/2,P['pcb_standoff_height']+.05,(x,y,P['floor_thickness']-.05),
+            r_expr='Dimensions.pcb_post_diameter / 2',h_expr='Dimensions.pcb_standoff_height + 0.05 mm',z_expr='Dimensions.floor_thickness - 0.05 mm'))
+        holes.append(cylinder(f'PCBPilot{i}',P['pcb_pilot_diameter']/2,P['pcb_standoff_height']+.2,(x,y,P['floor_thickness']),
+            r_expr='Dimensions.pcb_pilot_diameter / 2',h_expr='Dimensions.pcb_standoff_height + 0.2 mm',z_expr='Dimensions.floor_thickness'))
+    for i,degree in enumerate([45,135,225,315],1):
+        a=math.radians(degree);x=values['boss_circle']*math.cos(a);y=values['boss_circle']*math.sin(a);boss_points.append((x,y))
+        b=cylinder(f'LidBoss{i}',P['lid_boss_diameter']/2,P['base_height'],(x,y,0),r_expr='Dimensions.lid_boss_diameter / 2',h_expr='Dimensions.base_height')
+        expr(b,'Placement.Base.x',f'Dimensions.boss_circle * {math.cos(a):.12f}')
+        expr(b,'Placement.Base.y',f'Dimensions.boss_circle * {math.sin(a):.12f}')
+        supports.append(b)
+        pilot=cylinder(f'LidPilot{i}',P['lid_pilot_diameter']/2,P['lid_pilot_depth']+.1,(x,y,P['base_height']-P['lid_pilot_depth']),
+            r_expr='Dimensions.lid_pilot_diameter / 2',h_expr='Dimensions.lid_pilot_depth + 0.1 mm',z_expr='Dimensions.base_height - Dimensions.lid_pilot_depth')
+        expr(pilot,'Placement.Base.x',f'Dimensions.boss_circle * {math.cos(a):.12f}')
+        expr(pilot,'Placement.Base.y',f'Dimensions.boss_circle * {math.sin(a):.12f}')
+        holes.append(pilot)
+    components={p['reference']:p for p in PCB['components']}
+    window_clearances=[]
+    for i in range(1,9):
+        a=math.radians(22.5+45*(i-1));d=V(math.cos(a),math.sin(a),0);t=V(-math.sin(a),math.cos(a),0)
+        c=components[f'D{i}']['center'];origin=V(c['x'],c['y'],values['led_axis_z'])+d*7
+        r=P['led_window_diameter']/2
+        port=cylinder(f'LEDWindow{i}',r,18,(origin.x,origin.y,origin.z),(d.x,d.y,0),r_expr='Dimensions.led_window_diameter / 2',z_expr='Dimensions.led_axis_z')
+        # Two tangent 45-degree roof faces avoid a horizontal bridge above each circular aperture.
+        h=r/math.sqrt(2)
+        triangle=[origin+t*(-h)+V(0,0,h),origin+V(0,0,2*h),origin+t*h+V(0,0,h)]
+        roof=Part.Face(Part.makePolygon(triangle+[triangle[0]])).extrude(d*18)
+        roofobj=feature(f'LEDArchRoof{i}',roof)
+        holes.extend([port,roofobj])
+    wall_start=-values['outer_radius']-1
+    usb=box('USBCableExit',(P['usb_exit_width'],10,P['usb_exit_height']),(-P['usb_exit_width']/2,wall_start,P['usb_exit_center_height']-P['usb_exit_height']/2))
+    rx=box('ReceiverWindow',(P['receiver_window_width'],10,P['receiver_window_height']),(-P['receiver_window_width']/2,wall_start,P['receiver_window_center_height']-P['receiver_window_height']/2))
+    holes.extend([usb,rx])
+    base_blank=union('BaseWithMounts',[shell]+supports)
+    cutters=union('BaseOpeningTools',holes)
+    base=cut('Base',base_blank,cutters);base.Label='BASE — print floor down'
+    base.ViewObject.ShapeColor=(.15,.20,.25)
+    roof=cylinder('LidRoof',values['outer_radius'],P['lid_thickness'],(0,0,P['base_height']),
+        r_expr='Dimensions.outer_radius',h_expr='Dimensions.lid_thickness',z_expr='Dimensions.base_height')
+    lipout=cylinder('LipOuter',values['lip_outer_radius'],P['lid_lip_height']+.1,(0,0,P['base_height']-P['lid_lip_height']),
+        r_expr='Dimensions.lip_outer_radius',h_expr='Dimensions.lid_lip_height + 0.1 mm',z_expr='Dimensions.base_height - Dimensions.lid_lip_height')
+    lipin=cylinder('LipInner',values['lip_inner_radius'],P['lid_lip_height']+.3,(0,0,P['base_height']-P['lid_lip_height']-.1),
+        r_expr='Dimensions.lip_inner_radius',h_expr='Dimensions.lid_lip_height + 0.3 mm',z_expr='Dimensions.base_height - Dimensions.lid_lip_height - 0.1 mm')
+    lip=cut('LidLocatingRing',lipout,lipin)
+    lidtools=[]
+    for i,(x,y) in enumerate(boss_points,1):
+        lidtools.append(cylinder(f'LipBossRelief{i}',P['lid_boss_diameter']/2+.4,P['lid_lip_height']+.1,
+            (x,y,P['base_height']-P['lid_lip_height']-.1)))
+        lidtools.append(cylinder(f'LidClearanceHole{i}',P['lid_screw_clearance']/2,P['lid_thickness']+.2,(x,y,P['base_height']-.1),r_expr='Dimensions.lid_screw_clearance / 2'))
+        lidtools.append(cylinder(f'LidCounterbore{i}',P['lid_counterbore_diameter']/2,P['lid_counterbore_depth']+.1,
+            (x,y,values['lid_top']-P['lid_counterbore_depth']),r_expr='Dimensions.lid_counterbore_diameter / 2'))
+    for i,x in enumerate([-6,-2,2,6],1):
+        lidtools.append(box(f'LidVent{i}',(P['vent_width'],P['vent_length'],P['lid_thickness']+.2),
+            (x-P['vent_width']/2,7,P['base_height']-.1)))
+    label=None
+    font=Path('/System/Library/Fonts/Supplemental/Arial.ttf')
+    if font.exists():
+        import Draft
+        label=Draft.make_shapestring(String='IR 360',FontFile=str(font),Size=4.5,Tracking=0)
+        doc.recompute();b=label.Shape.BoundBox
+        shape=label.Shape.copy();shape.translate(V(-(b.XMin+b.XMax)/2,-7-(b.YMin+b.YMax)/2,values['lid_top']-P['label_depth']))
+        engraving=shape.extrude(V(0,0,P['label_depth']+.1))
+        lidtools.append(feature('LidLetteringTool',engraving));construction.addObject(label)
+    lid_blank=union('LidBlank',[roof,lip]);lid_cutters=union('LidCuttingTools',lidtools)
+    lid=cut('Lid',lid_blank,lid_cutters);lid.Label='LID — print outside face down'
+    lid.ViewObject.ShapeColor=(.80,.86,.91)
+    doc.recompute()
+    # Actual PCB outline and mounting coordinates, component envelopes from the PCB's existing 3D view.
+    points=[V(q['x'],q['y'],values['pcb_bottom']) for q in PCB['outline']]
+    board_shape=Part.Face(Part.makePolygon(points+[points[0]])).extrude(V(0,0,P['pcb_thickness']))
+    for h in PCB['mounting_holes']:
+        board_shape=board_shape.cut(Part.makeCylinder(h['diameter']/2,P['pcb_thickness']+1,V(h['x'],h['y'],values['pcb_bottom']-.1)))
+    board_ref=feature('CarrierPCB',board_shape,refs,(.08,.32,.21));board_ref.Label='PCB 55 mm — actual source outline'
+    critical=[board_shape];led_shapes=[]
+    def refbox(name,size,center,color):
+        shape=Part.makeBox(*size,V(center[0]-size[0]/2,center[1]-size[1]/2,center[2]-size[2]/2))
+        feature(name,shape,refs,color);critical.append(shape);return shape
+    top=values['pcb_top']
+    refbox('SuperMiniEnvelope',(18,22.5,1.2),(0,4,top+8.6),(.05,.17,.19))
+    for i,x in enumerate([-7.62,7.62],1):refbox(f'ModuleSocket{i}',(2.54,20.32,8),(x,4,top+4),(.08,.08,.08))
+    refbox('USBSocketEnvelope',(8.8,7.2,2.6),(0,-5,top+10.5),(.7,.71,.74))
+    refbox('AntennaEnvelope',(3.2,5,1.2),(0,13,top+9.8),(.8,.65,.4))
+    refbox('ESP32Envelope',(5,5,1.2),(0,4,top+9.8),(.12,.12,.12))
+    refbox('ReceiverEnvelope',(6.8,4.8,7),(0,-22,top+6.5),(.09,.06,.09))
+    cap=Part.makeCylinder(3.15,11.2,V(-17,-13,top));feature('BulkCapacitorEnvelope',cap,refs,(.07,.22,.65));critical.append(cap)
+    for i in range(1,9):
+        c=components[f'D{i}']['center'];a=math.radians(22.5+45*(i-1));d=V(math.cos(a),math.sin(a),0)
+        shape=Part.makeCylinder(2.5,8,V(c['x'],c['y'],values['led_axis_z'])+d*1.5,d)
+        flange=Part.makeCylinder(2.9,.5,V(c['x'],c['y'],values['led_axis_z'])+d*1.35,d)
+        shape=shape.fuse(flange);feature(f'Emitter{i}Envelope',shape,refs,(.09,.12,.18));critical.append(shape);led_shapes.append(shape)
+    for name,c in components.items():
+        if name.startswith('R') or name.startswith('Q') or (name.startswith('C') and name!='C1'):
+            size=(3.2,2.5,.9) if name.startswith('R') and int(name[1:])<=8 else (2.1,1.4,1.3)
+            shape=Part.makeBox(*size,V(-size[0]/2,-size[1]/2,top))
+            shape.rotate(V(0,0,0),V(0,0,1),c['rotation']);shape.translate(V(c['center']['x'],c['center']['y'],0))
+            feature(name+'Envelope',shape,refs,(.2,.21,.23));critical.append(shape)
+    doc.recompute()
+    # Print orientation is independent of the assembled placement in the native CAD file.
+    def mesh_export(shape,path):
+        mesh=MeshPart.meshFromShape(Shape=shape,LinearDeflection=P['stl_linear_deflection'],AngularDeflection=P['stl_angular_deflection'],Relative=False)
+        mesh.write(str(path))
+        return {'facets':mesh.CountFacets,'closed':mesh.isSolid()}
+    checks={}
+    for name,obj in [('base',base),('lid',lid)]:
+        s=obj.Shape
+        assert s.isValid() and len(s.Solids)==1,f'{name} is not one valid solid'
+        checks[name]={'valid_solid':s.isValid(),'solid_count':len(s.Solids),'volume_mm3':s.Volume}
+        s.exportStep(str(OUT/f'ir360-{name}.step'))
+    meshes={}
+    meshes['base']=mesh_export(base.Shape,OUT/'ir360-base.stl')
+    lid_print=lid.Shape.copy();lid_print.rotate(V(0,0,0),V(1,0,0),180);lid_print.translate(V(0,0,values['lid_top']))
+    meshes['lid']=mesh_export(lid_print,OUT/'ir360-lid.stl')
+    assert all(x['closed'] for x in meshes.values()),'An STL is not closed'
+    coupon=Part.makeBox(50,12,P['floor_thickness'],V(-25,-6,0))
+    for x in [-17,17]:
+        coupon=coupon.fuse(Part.makeCylinder(P['pcb_post_diameter']/2,P['pcb_standoff_height']+.05,V(x,0,P['floor_thickness']-.05)))
+        coupon=coupon.cut(Part.makeCylinder(P['pcb_pilot_diameter']/2,P['pcb_standoff_height']+.2,V(x,0,P['floor_thickness'])))
+    for x,dia in [(-6,2.4),(0,2.6),(6,2.8)]:coupon=coupon.cut(Part.makeCylinder(dia/2,5,V(x,0,-.1)))
+    coupon=coupon.removeSplitter();assert coupon.isValid() and len(coupon.Solids)==1
+    meshes['fit_coupon']=mesh_export(coupon,OUT/'ir360-pcb-fit-coupon.stl')
+    # Check component interference, assembled fit and each LED optical opening.
+    all_components=Part.makeCompound(critical)
+    base_hit=base.Shape.common(all_components).Volume
+    lid_hit=lid.Shape.common(all_components).Volume
+    mating_hit=base.Shape.common(lid.Shape).Volume
+    assert base_hit<.01 and lid_hit<.01 and mating_hit<.01, f'Interference: {base_hit}, {lid_hit}, {mating_hit}'
+    optical=[]
+    for i in range(1,9):
+        c=components[f'D{i}']['center'];a=math.radians(22.5+45*(i-1));d=V(math.cos(a),math.sin(a),0)
+        cone_start=V(c['x'],c['y'],values['led_axis_z'])+d*9.5
+        cone=Part.makeCone(2.5,2.5+10*math.tan(math.radians(25)),10,cone_start,d)
+        hit=base.Shape.common(cone).Volume
+        assert hit<.01,f'LED {i} optical opening clips the nominal 25-degree envelope: {hit}'
+        optical.append({'led':i,'half_angle_deg':25,'case_intersection_mm3':hit})
+    assembly=Part.makeCompound([base.Shape,lid.Shape])
+    assembly.exportStep(str(OUT/'ir360-enclosure-assembly.step'))
+    printable=doc.addObject('App::DocumentObjectGroup','PrintableParts')
+    printable.Label='PRINTABLE PARTS — base and lid'
+    for part in [base,lid]:
+        construction.removeObject(part);printable.addObject(part)
+    for o in construction.Group:o.Visibility=False
+    base.Visibility=True;lid.Visibility=True
+    for o in refs.Group:o.Visibility=True
+    if label:label.Visibility=False
+    base.ViewObject.LineColor=(.08,.1,.13);lid.ViewObject.LineColor=(.2,.24,.28)
+    base.ViewObject.DisplayMode='Flat Lines';lid.ViewObject.DisplayMode='Flat Lines'
+    for o in [base,lid]+list(refs.Group):
+        o.ViewObject.Deviation=.1;o.ViewObject.AngularDeflection=15
+    Gui.activeDocument().activeView().viewAxonometric();Gui.activeDocument().activeView().fitAll()
+    Gui.activeDocument().activeView().setAnimationEnabled(False) if hasattr(Gui.activeDocument().activeView(),'setAnimationEnabled') else None
+    Gui.updateGui();Gui.activeDocument().activeView().saveImage(str(EVIDENCE/'enclosure-assembled.png'),1600,1200,'White')
+    # Save a second native document view with a raised lid, retaining the assembled model as the main file.
+    doc.recompute();doc.saveAs(str(ROOT/'IR360-Enclosure.FCStd'))
+    exploded=doc.addObject('App::Link','ExplodedLid');exploded.setLink(lid);exploded.Placement.Base.z=20
+    lid.Visibility=False;exploded.Visibility=True
+    doc.recompute();Gui.activeDocument().activeView().fitAll()
+    Gui.updateGui();Gui.activeDocument().activeView().saveImage(str(EVIDENCE/'enclosure-exploded.png'),1600,1400,'White')
+    doc.saveAs(str(ROOT/'IR360-Enclosure-Exploded.FCStd'))
+    exploded.Visibility=False;lid.Visibility=True
+    doc.removeObject(exploded.Name);doc.recompute();Gui.activeDocument().activeView().fitAll()
+    doc.saveAs(str(ROOT/'IR360-Enclosure.FCStd'))
+    step_checks={}
+    for name,original in [('base',base.Shape),('lid',lid.Shape)]:
+        reloaded=Part.Shape();reloaded.read(str(OUT/f'ir360-{name}.step'))
+        delta=abs(reloaded.Volume-original.Volume)
+        bounds=max(abs(getattr(reloaded.BoundBox,k)-getattr(original.BoundBox,k)) for k in ['XMin','XMax','YMin','YMax','ZMin','ZMax'])
+        removed=original.cut(reloaded).Volume;added=reloaded.cut(original).Volume
+        relative=delta/original.Volume
+        assert reloaded.isValid() and len(reloaded.Solids)==1 and relative<0.0001 and bounds<P['stl_linear_deflection'] and removed<0.01 and added<0.01
+        step_checks[name]={'valid':True,'solid_count':len(reloaded.Solids),'volume_difference_mm3':delta,'relative_volume_difference':relative,'bounding_box_difference_mm':bounds,'removed_geometry_mm3':removed,'added_geometry_mm3':added}
+    result={'status':'passed','body_diameter_mm':P['outer_diameter'],'body_height_mm':values['lid_top'],
+        'pcb_bottom_z_mm':values['pcb_bottom'],'pcb_top_z_mm':values['pcb_top'],'led_axis_z_mm':values['led_axis_z'],
+        'base_and_lid':checks,'step_readback':step_checks,'meshes':meshes,'interference_mm3':{'base_components':base_hit,'lid_components':lid_hit,'base_lid':mating_hit},
+        'led_opening_checks':optical,'lid_radial_clearance_mm':P['lid_radial_clearance'],'pcb_sha256':PCB['pcb_sha256'],
+        'component_envelopes':'simplified, actual component fit not measured','physical_print_tested':False,'FreeCAD':'.'.join(App.Version()[:3])}
+    (EVIDENCE/'validation.json').write_text(json.dumps(result,indent=2)+'\n')
+    App.Console.PrintMessage('IR360 ENCLOSURE: exported and validated successfully.\n')
+    return doc
+try:
+    build()
+except Exception:
+    (EVIDENCE/'build-error.txt').write_text(traceback.format_exc())
+    App.Console.PrintError(traceback.format_exc())
+    raise

@@ -1,0 +1,56 @@
+{
+  "ir360-base.stl": {
+    "triangles": 7534,
+    "non_manifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "signed_volume_mm3": 25149.921627615815,
+    "minimum_mm": [
+      -39.0,
+      -39.0,
+      0.0
+    ],
+    "maximum_mm": [
+      39.0,
+      39.0,
+      28.0
+    ],
+    "print_bed_z_zero": true
+  },
+  "ir360-lid.stl": {
+    "triangles": 7842,
+    "non_manifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "signed_volume_mm3": 11824.132102914635,
+    "minimum_mm": [
+      -39.0,
+      -39.0,
+      0.0
+    ],
+    "maximum_mm": [
+      39.0,
+      39.0,
+      4.8
+    ],
+    "print_bed_z_zero": true
+  },
+  "ir360-pcb-fit-coupon.stl": {
+    "triangles": 2376,
+    "non_manifold_edges": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "signed_volume_mm3": 1631.0945118969241,
+    "minimum_mm": [
+      -25.0,
+      -6.0,
+      0.0
+    ],
+    "maximum_mm": [
+      25.0,
+      6.0,
+      7.4
+    ],
+    "print_bed_z_zero": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "checks": [
+    "TX idle low after sketch setup",
+    "Empty replay rejected",
+    "Out-of-range temperature rejected without TX",
+    "Demo power on",
+    "Valid temperature sent",
+    "Malformed temperature rejected",
+    "Rate limit enforced",
+    "Temperature lower bound preserved",
+    "Remote NEC decoded on GPIO3",
+    "Blue button replays capture",
+    "Green button transmits demo",
+    "Final state and TX idle verified"
+  ],
+  "environment": "Wokwi browser ESP32-C3",
+  "cloud_project_saved": false,
+  "cli_scenario_executed": false
+}

@@ -1,0 +1,13 @@
+part,feature,nominal,lower_limit,upper_limit,unit,measured,pass_fail
+Base,Outer diameter,78,77.7,78.3,mm,,
+Base,Main cavity diameter,74,74,74.2,mm,,
+Base,Height,28,27.8,28.2,mm,,
+Base,Floor,2.4,2.2,2.6,mm,,
+Base,PCB seat Z,7.4,7.25,7.55,mm,,
+Lid,Outer diameter,78,77.7,78.3,mm,,
+Lid,Lip outside diameter,73.3,73.1,73.3,mm,,
+Lid,Roof thickness,2.4,2.2,2.6,mm,,
+Lid,Lip projection,2.4,2.25,2.55,mm,,
+Lid,Finished clearance hole,3.6,3.6,3.8,mm,,
+Lid,Counterbore diameter,6.4,6.4,6.6,mm,,
+Lid,Counterbore depth,1.2,1.05,1.35,mm,,

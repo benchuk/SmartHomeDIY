@@ -1,0 +1,32 @@
+{
+  "pages": 5,
+  "paper": "A3 landscape",
+  "page_checks": [
+    {
+      "page": 1,
+      "text_characters": 1196,
+      "text_inside_border": true
+    },
+    {
+      "page": 2,
+      "text_characters": 1493,
+      "text_inside_border": true
+    },
+    {
+      "page": 3,
+      "text_characters": 1682,
+      "text_inside_border": true
+    },
+    {
+      "page": 4,
+      "text_characters": 1404,
+      "text_inside_border": true
+    },
+    {
+      "page": 5,
+      "text_characters": 2923,
+      "text_inside_border": true
+    }
+  ],
+  "physical_validation": false
+}

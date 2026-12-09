@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "author": "IR360",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-c3-devkitm-1",
+      "id": "esp",
+      "top": 300,
+      "left": 370,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ir-receiver",
+      "id": "rx",
+      "top": 280,
+      "left": 190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ir-remote",
+      "id": "remote",
+      "top": 360,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "logic",
+      "top": 110,
+      "left": 350,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "send",
+      "top": 490,
+      "left": 390,
+      "attrs": {
+        "color": "green",
+        "label": "SEND DEMO",
+        "key": "S",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "replay",
+      "top": 490,
+      "left": 490,
+      "attrs": {
+        "color": "blue",
+        "label": "REPLAY",
+        "key": "R",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "title",
+      "top": 40,
+      "left": 130,
+      "attrs": {
+        "text": "IR360 - ESP32-C3 diagnostic simulator",
+        "fontSize": "22"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "note",
+      "top": 70,
+      "left": 130,
+      "attrs": {
+        "text": "Demo NEC only. Digital logic simulation.",
+        "fontSize": "13"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "ringLabel",
+      "top": 500,
+      "left": 640,
+      "attrs": {
+        "text": "8 emitters: shared activity indicator",
+        "fontSize": "13"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "d1",
+      "top": 250,
+      "left": 710,
+      "attrs": {
+        "color": "orange",
+        "label": "D1"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 285,
+      "left": 695,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "d2",
+      "top": 279,
+      "left": 781,
+      "attrs": {
+        "color": "orange",
+        "label": "D2"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 314,
+      "left": 766,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "d3",
+      "top": 350,
+      "left": 810,
+      "attrs": {
+        "color": "orange",
+        "label": "D3"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 385,
+      "left": 795,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "d4",
+      "top": 421,
+      "left": 781,
+      "attrs": {
+        "color": "orange",
+        "label": "D4"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 456,
+      "left": 766,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "d5",
+      "top": 450,
+      "left": 710,
+      "attrs": {
+        "color": "orange",
+        "label": "D5"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 485,
+      "left": 695,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "d6",
+      "top": 421,
+      "left": 639,
+      "attrs": {
+        "color": "orange",
+        "label": "D6"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r6",
+      "top": 456,
+      "left": 624,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "d7",
+      "top": 350,
+      "left": 610,
+      "attrs": {
+        "color": "orange",
+        "label": "D7"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r7",
+      "top": 385,
+      "left": 595,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "d8",
+      "top": 279,
+      "left": 639,
+      "attrs": {
+        "color": "orange",
+        "label": "D8"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r8",
+      "top": 314,
+      "left": 624,
+      "attrs": {
+        "value": "10000"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "rx:DAT",
+      "esp:3",
+      "green",
+      []
+    ],
+    [
+      "rx:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "rx:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "logic:D0",
+      "esp:4",
+      "orange",
+      []
+    ],
+    [
+      "logic:D1",
+      "esp:3",
+      "green",
+      []
+    ],
+    [
+      "logic:D2",
+      "esp:10",
+      "yellow",
+      []
+    ],
+    [
+      "logic:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "send:1.l",
+      "esp:0",
+      "green",
+      []
+    ],
+    [
+      "send:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "replay:1.l",
+      "esp:1",
+      "blue",
+      []
+    ],
+    [
+      "replay:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "d1:A",
+      "r1:2",
+      "orange",
+      []
+    ],
+    [
+      "r1:1",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "d1:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "d2:A",
+      "r2:2",
+      "orange",
+      []
+    ],
+    [
+      "r2:1",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "d2:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "d3:A",
+      "r3:2",
+      "orange",
+      []
+    ],
+    [
+      "r3:1",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "d3:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "d4:A",
+      "r4:2",
+      "orange",
+      []
+    ],
+    [
+      "r4:1",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "d4:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "d5:A",
+      "r5:2",
+      "orange",
+      []
+    ],
+    [
+      "r5:1",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "d5:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "d6:A",
+      "r6:2",
+      "orange",
+      []
+    ],
+    [
+      "r6:1",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "d6:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "d7:A",
+      "r7:2",
+      "orange",
+      []
+    ],
+    [
+      "r7:1",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "d7:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "d8:A",
+      "r8:2",
+      "orange",
+      []
+    ],
+    [
+      "r8:1",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "d8:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf",
+    "convertEol": true
+  }
+}

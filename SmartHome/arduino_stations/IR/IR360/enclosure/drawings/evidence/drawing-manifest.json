@@ -1,0 +1,16 @@
+{
+  "revision": "A",
+  "status": "PROTOTYPE - FIRST ARTICLE REQUIRED",
+  "cad_sha256": "bf0dd262a2d202580fa5a8291f0aa54eebf14ca723918678e8c5b64f22f9bf01",
+  "parameters_sha256": "a9bbb494022494174d1265a88c24731cbb0d75928a669fb0b4b29f4bc1ae1cd1",
+  "pdf_sha256": "8ca42737e862b16fb399c5c74f26d5db746df3fa0a5f3befb03f5e7d67a2cfcf",
+  "pages": 5,
+  "units": "mm",
+  "material": "Black PETG; supplier/grade to be recorded at first article",
+  "clearance_radial_limits_mm": [
+    0.35,
+    0.55
+  ],
+  "postprocessing": "Tap six printed pilots M3x0.5; finish four lid screw clearance holes to 3.60 +0.20/-0.00",
+  "physical_fit_verified": false
+}

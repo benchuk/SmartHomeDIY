@@ -1,0 +1,13 @@
+{
+  "pads_identical_to_tscircuit": true,
+  "tracks_and_vias_identical_to_tscircuit": true,
+  "mounting_holes_retained": 2,
+  "physical_pin_mapping_assertions": "passed",
+  "pad_count": 83,
+  "track_and_via_count": 317,
+  "tscircuit_version": "0.0.2959",
+  "kicad_version": "10.0.7",
+  "hardware_bench_tested": false,
+  "RF_tested": false,
+  "optical_coverage_tested": false
+}

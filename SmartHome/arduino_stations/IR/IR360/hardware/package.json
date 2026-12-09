@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "tscircuit": "0.0.2959"
+  },
+  "name": "esp32-ir360-hardware",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsci dev src/main.tsx --port 3020",
+    "build": "tsci build src/main.tsx --disable-parts-engine --svgs",
+    "check": "tsci check src/main.tsx"
+  }
+}

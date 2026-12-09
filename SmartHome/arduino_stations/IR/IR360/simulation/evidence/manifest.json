@@ -1,0 +1,38 @@
+{
+  "status": "SIMULATOR DIAGNOSTIC - DEMO NEC ONLY",
+  "target": "ESP32-C3",
+  "local_build": "PlatformIO 6.2.0; espressif32 6.12.0; IRremote 4.4.1",
+  "browser_test_checks": [
+    "TX idle low after sketch setup",
+    "Empty replay rejected",
+    "Out-of-range temperature rejected without TX",
+    "Demo power on",
+    "Valid temperature sent",
+    "Malformed temperature rejected",
+    "Rate limit enforced",
+    "Temperature lower bound preserved",
+    "Remote NEC decoded on GPIO3",
+    "Blue button replays capture",
+    "Green button transmits demo",
+    "Final state and TX idle verified"
+  ],
+  "carrier_hz_median": 37986.7,
+  "carrier_duty_percent_median": 32.81,
+  "hardware_tested": false,
+  "actual_ac_protocol_implemented": false,
+  "source_sha256": {
+    "sketch.ino": "fbcf1271000d7d953782e758eac3a552803257f71ecbdc6fd3667f6949fb36f8",
+    "diagram.json": "613bf6a3b0006c9f92257bb68756f2683365e655baa66e597117b65a49618eb8",
+    "libraries.txt": "1a08c4350096294e1af240669366b4249a9abf65f6c9ba109c30649cf0f01359",
+    "platformio.ini": "5acdde9534f55563ef3f99993cbcefdb5a3be51b3e5e19071764658025d8e210",
+    "wokwi.toml": "b9c535fd579cf73fa0131d37af84d4736bfc3977d430743616572f5e0eb85d98",
+    "README.md": "5408dc91bc4d74d94dc03d9da7bb1e72dcacf7a7659064470c0ce87be34cb57e",
+    "run_simulator.py": "221d6bcd1e2755bbedcc10f8b7e682752532bbbce84b9ba4d9d056ce0e8b6e29",
+    "src/main.cpp": "3987b5af8e7fa8ea5ae25fef81d3c48b5ad0dea39228dfbb1f32cc8b91053b3c",
+    "scenarios/smoke.yaml": "60288d46ecc4d79a08f0b1bf22a964cf42b265c6ebbf8d150de256a62632253f",
+    "scripts/browser_smoke.js": "4b7ebb7fca7a6a9db81cd2b6d39ec543515e44a5133e2fa4b49e70619ad8a367",
+    "scripts/analyze_waveform.py": "453829f87f12438801955be85bb1a7916e26e56cdfd9c800891efcd4a1eae2de",
+    "scripts/package_simulator.py": "c951bc418b76804a2c23c4a003d8d08a32a0638ad8012b75d032a7a8fcfd7d5a"
+  },
+  "local_firmware_sha256": "4e17ae25c903868eec28d332d85089b3675002a259de42aa03c5cf7325957c1a"
+}

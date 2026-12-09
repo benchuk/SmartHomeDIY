@@ -1,0 +1,94 @@
+{
+  "pass": true,
+  "carrier_hz_median": 37986.7,
+  "carrier_duty_percent_median": 32.81,
+  "frames": [
+    {
+      "address": 66,
+      "command": 17,
+      "bytes_hex": [
+        "42",
+        "BD",
+        "11",
+        "EE"
+      ],
+      "duration_us": 69949.83,
+      "marks": 34
+    },
+    {
+      "address": 66,
+      "command": 74,
+      "bytes_hex": [
+        "42",
+        "BD",
+        "4A",
+        "B5"
+      ],
+      "duration_us": 69901.42,
+      "marks": 34
+    },
+    {
+      "address": 66,
+      "command": 85,
+      "bytes_hex": [
+        "42",
+        "BD",
+        "55",
+        "AA"
+      ],
+      "duration_us": 70079.98,
+      "marks": 34
+    },
+    {
+      "address": 66,
+      "command": 64,
+      "bytes_hex": [
+        "42",
+        "BD",
+        "40",
+        "BF"
+      ],
+      "duration_us": 69901.47,
+      "marks": 34
+    },
+    {
+      "address": 0,
+      "command": 226,
+      "bytes_hex": [
+        "00",
+        "FF",
+        "E2",
+        "1D"
+      ],
+      "duration_us": 70002.02,
+      "marks": 34
+    },
+    {
+      "address": 66,
+      "command": 85,
+      "bytes_hex": [
+        "42",
+        "BD",
+        "55",
+        "AA"
+      ],
+      "duration_us": 69922.56,
+      "marks": 34
+    },
+    {
+      "address": 66,
+      "command": 16,
+      "bytes_hex": [
+        "42",
+        "BD",
+        "10",
+        "EF"
+      ],
+      "duration_us": 69875.18,
+      "marks": 34
+    }
+  ],
+  "tx_final_low": true,
+  "initial_virtual_gpio_high_until_us": null,
+  "limits": "Digital GPIO simulation only. Startup HIGH precedes sketch configuration; physical gate bias/pulldowns are not modeled."
+}

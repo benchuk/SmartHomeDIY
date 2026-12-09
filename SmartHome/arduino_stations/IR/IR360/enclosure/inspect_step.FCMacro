@@ -1,0 +1,8 @@
+import FreeCAD as App, Part, json
+from pathlib import Path
+r=[]
+for name in ['base','lid']:
+ s=Part.Shape();s.read(str(Path(__file__).resolve().parent/'exports'/('ir360-'+name+'.step')))
+ o=App.ActiveDocument.getObject(name.capitalize())
+ r.append({'part':name,'valid':s.isValid(),'solids':len(s.Solids),'type':s.ShapeType,'volume':s.Volume,'original':o.Shape.Volume,'difference':s.Volume-o.Shape.Volume,'removed_mm3':o.Shape.cut(s).Volume,'added_mm3':s.cut(o.Shape).Volume,'bounds_delta_mm':max(abs(getattr(s.BoundBox,k)-getattr(o.Shape.BoundBox,k)) for k in ['XMin','XMax','YMin','YMax','ZMin','ZMax'])})
+(Path(__file__).resolve().parent/'evidence/step-inspection.json').write_text(json.dumps(r,indent=2))

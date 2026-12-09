@@ -1,0 +1,208 @@
+(footprint "D4"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "D4"
+		(at 0 -2.500001 292.5)
+		(layer "F.SilkS")
+		(uuid "20cf8dd1-2ee5-454f-bcbf-a1e1477d46f0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TSAL6400"
+		(at 0 3 292.5)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0bd2efa5-60b4-4e95-8966-174f99c8dc35")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 292.5)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "403e1050-e2cf-405c-8afe-4e2827f5ffe6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 292.5)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8e356de0-22d1-4c77-9e16-2574d1955ccb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Supplier Part Number" ""
+		(at 0 0 292.5)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7a5c48ba-17f4-469a-4a73-bb865324425a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "TSAL6400"
+		(at 0 0 292.5)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6bbfb600-3b3c-d6ff-0ab9-f7fe25c8e703")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.500001 -6.5)
+		(end 2.5 -6.5)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ceeaf709-0324-4c93-9970-9cf869a9040e")
+	)
+	(fp_line
+		(start -2.5 -1.5)
+		(end -2.500001 -6.5)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9bfd4b4a-1c5c-4f1e-a66a-75bff11de478")
+	)
+	(fp_line
+		(start -0.4 -0.3)
+		(end -0.4 0.3)
+		(stroke
+			(width 0.08)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "342720af-97b0-4052-b3d8-c39a1c144c53")
+	)
+	(fp_line
+		(start -0.4 0)
+		(end -1.27 0)
+		(stroke
+			(width 0.08)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "bc5cce18-00dc-43e1-a128-1005b0bfd5cf")
+	)
+	(fp_line
+		(start -0.4 0)
+		(end 0.4 0.3)
+		(stroke
+			(width 0.08)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "eeccaaf1-f0ba-4267-8310-fba59f9f38f8")
+	)
+	(fp_line
+		(start 0.4 -0.3)
+		(end -0.4 0)
+		(stroke
+			(width 0.08)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6d5657b3-e069-4a10-b95d-97447bccb023")
+	)
+	(fp_line
+		(start 0.4 0.3)
+		(end 0.4 -0.3)
+		(stroke
+			(width 0.08)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "660bab85-e6b3-40dd-8541-d89c395571eb")
+	)
+	(fp_line
+		(start 1.27 0)
+		(end 0.4 0)
+		(stroke
+			(width 0.08)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "407abb9e-e10c-480b-acce-3ded90168a2a")
+	)
+	(fp_line
+		(start 2.5 -6.5)
+		(end 2.5 -1.5)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "0f93e254-5efc-4fac-98ef-8b427ae02254")
+	)
+	(fp_text user "K"
+		(at -2.600001 1.4 0)
+		(layer "F.Fab")
+		(uuid "828bdebd-1a96-41fa-b4f0-ac6e6cc300ee")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 1.27 0 292.5)
+		(size 1.8 1.8)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "18c1c260-2b05-39df-6ecc-361e4d6ccda3")
+	)
+	(pad "2" thru_hole circle
+		(at -1.27 0 292.5)
+		(size 1.8 1.8)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "25c76e00-1dff-8e3f-61c6-8a7e5a727943")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../models/TSAL6400-bent-envelope.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

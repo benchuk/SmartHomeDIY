@@ -1,0 +1,13 @@
+References,Quantity,Value,Manufacturer part number,Package,Assembly,Notes
+U1,1,ESP32-C3 SuperMini,Supplier-specific: verify purchased board,18x22.5 mm; 15.24 mm rows,Manual,USB south; antenna north
+U1 sockets,2,1x8 female 2.54 mm,8 mm tall mating sockets,1x8 P2.54,Manual,Verify socket height and module dimensions
+D1 D2 D3 D4 D5 D6 D7 D8,8,IR 940 nm,TSAL6400,"5 mm THT, bent outward",Manual,Carrier pin1=A pin2=K; see assembly drawing
+Q1 Q2,2,N-MOSFET,AO3400A,SOT-23,SMD,1=G 2=S 3=D
+R1 R2 R3 R4 R5 R6 R7 R8,8,56 ohm 1% 0.5W,RC1210FR-0756RL,1210,SMD,Do not substitute lower power rating
+R9 R10 R13,3,100 ohm 1%,RC0805FR-07100RL,0805,SMD,Gate/supply filter
+R11 R12,2,100 kohm 1%,RC0805FR-07100KL,0805,SMD,Gate pulldown
+C1,1,220uF 10V,EEU-FR1A221,D6.3 mm P2.5 mm radial,Manual,Polarized: pin1 positive
+C2,1,10uF 10V X5R,GRM21BR61A106KE19L,0805,SMD,Verify stock and DC-bias capacitance
+C3 C5,2,100nF 16V X7R,GRM21BR71C104KA01L,0805,SMD,
+C4,1,4.7uF 10V X5R,GRM21BR61A475KA73L,0805,SMD,
+U2,1,38kHz receiver,TSOP38438,Minicast P2.54 mm,Manual,1=OUT 2=GND 3=VS

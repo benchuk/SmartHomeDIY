@@ -1,0 +1,26 @@
+[
+  {
+    "part": "base",
+    "valid": true,
+    "solids": 1,
+    "type": "Solid",
+    "volume": 25180.716800866052,
+    "original": 25181.472312525533,
+    "difference": -0.7555116594812716,
+    "removed_mm3": 0.0,
+    "added_mm3": 0.0,
+    "bounds_delta_mm": 0.0
+  },
+  {
+    "part": "lid",
+    "valid": true,
+    "solids": 1,
+    "type": "Solid",
+    "volume": 11834.87749119422,
+    "original": 11834.877491194522,
+    "difference": -3.019522409886122e-10,
+    "removed_mm3": 0.0,
+    "added_mm3": 0.0,
+    "bounds_delta_mm": 0.026634654422103665
+  }
+]

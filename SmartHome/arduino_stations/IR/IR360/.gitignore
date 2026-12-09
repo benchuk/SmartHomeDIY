@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+.pio/
+.playwright-cli/
+__pycache__/
+.DS_Store
+*.lck
+*.kicad_prl
+*.FCStd1
+*.FCBak
+enclosure/animation/frames/
+simulation/evidence/launcher.log
+release/
