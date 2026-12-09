@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "tscircuit": "0.0.2959"
+    "tscircuit": "0.0.3319"
   },
   "name": "esp32-ir360-hardware",
   "private": true,
