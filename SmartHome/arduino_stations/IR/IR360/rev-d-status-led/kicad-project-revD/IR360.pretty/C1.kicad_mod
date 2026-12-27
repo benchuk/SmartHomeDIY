@@ -1,0 +1,159 @@
+(footprint "C1"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "C1"
+		(at 0 5 0)
+		(layer "F.SilkS")
+		(uuid "d8be98b7-86bb-4e45-a088-ea43108252b0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "220uF"
+		(at 0 3 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "956821b8-ade5-4881-a4cb-160a1ce2d34a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1ad7db60-d704-4eb4-86cc-5e48cfe9abeb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "85b22ecf-90ae-41a3-87ad-c6a25b2726b9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Supplier Part Number" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2f1dd37e-334a-2ea2-6a4d-cf3e07e5cd1e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "EEU-FR1A221"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "10516a40-40d4-4941-7157-28425e25f8bd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.925 0)
+		(end -0.325 0)
+		(stroke
+			(width 0.08)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "09f0b45c-1cca-4c8c-a24a-86091fbff5e2")
+	)
+	(fp_line
+		(start -0.625 0.3)
+		(end -0.625 -0.3)
+		(stroke
+			(width 0.08)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9aada569-a37e-4836-817b-d214e6681a41")
+	)
+	(fp_line
+		(start 0.325 0)
+		(end 0.925 0)
+		(stroke
+			(width 0.08)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "288d41e3-ddfe-4d6c-bdb9-678b26e9864a")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 3.3 0)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a1eaa7a4-e32b-4ef3-bea4-1a13be2ec4ca")
+	)
+	(fp_text user "+"
+		(at -3 2.5 0)
+		(layer "F.Fab")
+		(uuid "917be515-7d21-4c20-b27f-a3f184d6dd9a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at -1.25 0)
+		(size 1.8 1.8)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5194a1c0-2f13-187f-5045-2d4230628cfd")
+	)
+	(pad "2" thru_hole circle
+		(at 1.25 0)
+		(size 1.8 1.8)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "301a87e4-23b2-0604-1749-84240ae10244")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../models/BULK.step"
+		(offset
+			(xyz -1.25 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

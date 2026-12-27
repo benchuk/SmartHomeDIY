@@ -1,0 +1,51 @@
+{
+ "light_pipe": {
+  "rod_d_mm": 5.0,
+  "cap_d_mm": 8.0,
+  "rod_bottom_z": 11.0,
+  "led_top_z": 10.6,
+  "gap_led_to_pipe_mm": 0.4,
+  "length_mm": 19.85,
+  "watertight": true,
+  "volume_mm3": 423.8,
+  "cap_proud_of_lid_mm": 0.45,
+  "radial_clearance_rod_to_lid_hole_mm": 0.2,
+  "radial_clearance_cap_to_counterbore_mm": 0.2
+ },
+ "interference_mm3": {
+  "pipe vs base": 0.0,
+  "pipe vs lid": 0.0,
+  "pipe vs WS2812B D9": 0.0,
+  "pipe vs U3 SOT-23-5": 0.0,
+  "pipe vs R2 1210": 0.0,
+  "pipe vs R3 1210": 0.0,
+  "pipe vs emitter D2": 0.0,
+  "pipe vs emitter D3": 0.0
+ },
+ "line_of_sight": {
+  "rays": 4000,
+  "blocked": 0,
+  "clear_fraction": 1.0,
+  "max_ray_angle_from_vertical_deg": 12.5
+ },
+ "tsop": {
+  "lens_xyz": [
+   25.9,
+   0.0,
+   15.5
+  ],
+  "distance_to_led_mm": 34.3,
+  "led_angle_off_lens_axis_deg": 139.0,
+  "note": "LED sits behind the receiver lens (>90 deg off axis); TSOP38438 passband ~940 nm, WS2812B emits 465/525/625 nm; light pipe confines the light; status window faces up, receiver window faces +x."
+ },
+ "lid_web": {
+  "vents_y_range_mm": [
+   7.0,
+   16.0
+  ],
+  "counterbore_edge_y_mm": 17.8,
+  "web_vent_to_counterbore_mm": 1.8,
+  "web_vent_to_through_hole_mm": 3.3,
+  "note": "vents shortened from 11 to 9 mm in Rev D"
+ }
+}

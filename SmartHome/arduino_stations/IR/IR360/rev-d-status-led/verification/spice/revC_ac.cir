@@ -1,0 +1,27 @@
+* TSOP filter AC (Rev C layout + 3.3 V feed track)
+Vin v3v3 0 AC 1
+Rf v3v3 fx 0.061727
+Lf fx r13in 29.048n
+R13 r13in r13b 100
+Ra r13b ax 0.003757
+La ax c5p 1.768n
+Rb c5p bx 0.004182
+Lb bx vs 1.968n
+Rc vs cx 0.0136
+Lc cx c4p 6.4n
+C4 c4p c4n 4.7u IC=3.265
+Resr4 c4n c4g 20m
+Rg4 c4g g4x 0.009282
+Lg4 g4x gndref 4.368n
+C5 c5p c5n 100n IC=3.265
+Rg5 c5n g5x 0.00918
+Lg5 g5x gndref 4.32n
+Rgndref gndref 0 1u
+Itsop vs 0 DC 0.35m
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 100 10 100meg
+wrdata revC_ac.dat vdb(vs)
+.endc
+.end

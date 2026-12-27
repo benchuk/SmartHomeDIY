@@ -1,0 +1,15 @@
+* TSOP filter AC (Earlier model (05_tsop_filter, no layout))
+Vin in 0 AC 1
+R13 in vs 100
+C4 vs c4n 4.7u
+Resr4 c4n l4 20m
+L4 l4 0 1n
+C5 vs c5n 100n
+L5 c5n 0 0.5n
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 100 10 100meg
+wrdata earlier_ac.dat vdb(vs)
+.endc
+.end

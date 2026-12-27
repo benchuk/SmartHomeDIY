@@ -1,0 +1,17 @@
+* GPIO at spec minimum VOH 0.8*VDD = 2.64 V, diode trick
+Vb b 0 PWL(0 0 2e-07 0 2.03e-07 1 1e-06 1 1.003e-06 0 1.45e-06 0 1.453e-06 1 1.85e-06 1 1.853e-06 0 2.7e-06 0 2.703e-06 1 3.5e-06 1 3.503e-06 0 3.95e-06 0 3.953e-06 1 4.75e-06 1 4.753e-06 0 5.2e-06 0 5.203e-06 1 5.6e-06 1 5.603e-06 0 6.45e-06 0 6.453e-06 1 6.85e-06 1 6.853e-06 0 7.7e-06 0 7.703e-06 1 8.5e-06 1 8.503e-06 0 8.95e-06 0 8.953e-06 1 9.35e-06 1 9.353e-06 0)
+Bdrv d 0 V=2.64*V(b)
+Rsrc d o 40
+Rser o s 330
+Ltr s s2 4n
+Ctr s2 0 1p
+Rpin s2 din 0.5
+Cdin din 0 6p
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.2n 10.6u
+linearize
+wrdata edge_diode_vdd_gpio_min.dat time v(o) v(din)
+.endc
+.end

@@ -1,0 +1,3 @@
+75571736ea221f4ff066e074335c1cde  ir360.kicad_pcb
+25823b2b7f8c649dfbc3e6ba9d7a643d  bom/ir360-revD-bom.csv
+f60699be7ba4a76df43ed85ea6a3ce0d  assembly/smd-placement.csv

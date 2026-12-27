@@ -1,0 +1,81 @@
+* IR360 board
+
+.model TSAL6400 D(IS=8.70e-16 N=1.475 RS=1.277 CJO=25p BV=5 IBV=10u)
+.model AO3400A VDMOS(Vto=1.05 Kp=40 lambda=0.02 Rd=7m Rs=7m Rg=1.5 Cgs=560p Cgdmax=180p Cgdmin=25p a=0.6 Cjo=60p Is=2e-12 Rb=15m ksubthres=0.04)
+
+Vusb usb 0 DC 5.1
+Rcable usb nL 0.25
+Lcable nL mod5 1u
+Rtrk mod5 trk 0.0570875
+Ltrk trk V5 39.9612n
+C1 V5 c1n 220u IC=5.1
+Resr1 c1n 0 0.15
+C2 mod5 c2n 6u IC=5.1
+Resr2 c2n 0 5m
+C3 mod5 0 100n IC=5.1
+* ME6211 behavioural LDO: 3.3V, PSRR ~ -50 dB, dropout ~0.25V, finite loop bandwidth via 0.05ohm+1uH
+Bldo lin 0 V=min(3.3+0.003*(V(mod5)-5.0), V(mod5)-0.25)
+Rldo lin lm 0.05
+Lldo lm v3v3 1u
+Bin mod5 0 I=i(Lldo)+40u
+Cout v3v3 co 10u IC=3.3
+Resro co 0 10m
+Cout2 v3v3 0 100n IC=3.3
+* ESP32-C3 load on 3V3: 80 mA base + optional Wi-Fi TX spikes
+Iesp v3v3 0 DC 80m
+
+* TSOP38438 supply filter
+Rf v3v3 fx 0.061727
+Lf fx r13in 29.048n
+R13 r13in r13b 100
+Ra r13b ax 0.003757
+La ax c5p 1.768n
+Rb c5p bx 0.004182
+Lb bx vs 1.968n
+Rc vs cx 0.0136
+Lc cx c4p 6.4n
+C4 c4p c4n 4.7u IC=3.265
+Resr4 c4n c4g 20m
+Rg4 c4g g4x 0.009282
+Lg4 g4x gndref 4.368n
+C5 c5p c5n 100n IC=3.265
+Rg5 c5n g5x 0.00918
+Lg5 g5x gndref 4.32n
+Rgndref gndref 0 1u
+Itsop vs 0 DC 0.35m
+Vcar car 0 PULSE(0 1 0 15n 15n 1.315789e-05 2.631579e-05)
+Venv env 0 PWL(0 0 0.0005 0 0.00050005 1 0.0025 1 0.00250005 0)
+Bgpio gpo 0 V=3.3*V(car)*V(env)
+Rout gpo gpio 40
+R9 gpio g1 100
+R11 g1 0 100k
+M1 dA g1 0 0 AO3400A
+R10 gpio g2 100
+R12 g2 0 100k
+M2 dB g2 0 0 AO3400A
+R1 V5 a1 56
+D1 a1 dA TSAL6400
+R2 V5 a2 56
+D2 a2 dA TSAL6400
+R3 V5 a3 56
+D3 a3 dA TSAL6400
+R4 V5 a4 56
+D4 a4 dA TSAL6400
+R5 V5 a5 56
+D5 a5 dB TSAL6400
+R6 V5 a6 56
+D6 a6 dB TSAL6400
+R7 V5 a7 56
+D7 a7 dB TSAL6400
+R8 V5 a8 56
+D8 a8 dB TSAL6400
+.options savecurrents
+.control
+set wr_singlescale
+set wr_vecnames
+tran 50e-9 3e-3 0 50e-9 uic
+linearize
+wrdata v5_revC.dat time v(V5) v(mod5) v(v3v3)
+.endc
+.end
+

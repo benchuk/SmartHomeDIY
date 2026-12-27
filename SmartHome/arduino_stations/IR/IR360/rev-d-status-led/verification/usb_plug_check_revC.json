@@ -1,0 +1,63 @@
+{
+ "receptacle_face_y_mm": -36.65,
+ "receptacle_centre_z_mm": 22.63,
+ "outer_wall_y_at_x0_mm": -39.0,
+ "inner_wall_y_at_x0_mm": -37.0,
+ "module_stack": "8.5 mm female header + 2.5 mm male-pin spacer + 1.0 mm module PCB",
+ "usb_opening": {
+  "width_mm": 14.0,
+  "bottom_z_mm": 18.1,
+  "top": "open up to the lid roof (z 28.0); lid lip notched"
+ },
+ "plugs": {
+  "Ben spec straight plug, overmold 12.5 x 7.0 mm": {
+   "interference_mm3": 0,
+   "overmold_face_y_at_full_insertion": -36.8,
+   "first_obstacle_y_for_overmold": -35.31,
+   "spare_travel_beyond_full_mate_mm": 1.49,
+   "achieved_mating_depth_mm": 6.5,
+   "clearance_side_each_mm": 0.75,
+   "clearance_below_mm": 1.03,
+   "clearance_above_to_lid_roof_mm": 1.87,
+   "overmold_depth_inside_outer_wall_mm": 2.2
+  },
+  "USB-IF recommended max overmold 12.35 x 6.5 mm": {
+   "interference_mm3": 0,
+   "overmold_face_y_at_full_insertion": -36.8,
+   "first_obstacle_y_for_overmold": -35.31,
+   "spare_travel_beyond_full_mate_mm": 1.49,
+   "achieved_mating_depth_mm": 6.5,
+   "clearance_side_each_mm": 0.825,
+   "clearance_below_mm": 1.28,
+   "clearance_above_to_lid_roof_mm": 2.12,
+   "overmold_depth_inside_outer_wall_mm": 2.2
+  },
+  "bulky straight plug, overmold 13.0 x 7.5 mm": {
+   "interference_mm3": 0,
+   "overmold_face_y_at_full_insertion": -36.8,
+   "first_obstacle_y_for_overmold": -35.31,
+   "spare_travel_beyond_full_mate_mm": 1.49,
+   "achieved_mating_depth_mm": 6.5,
+   "clearance_side_each_mm": 0.5,
+   "clearance_below_mm": 0.78,
+   "clearance_above_to_lid_roof_mm": 1.62,
+   "overmold_depth_inside_outer_wall_mm": 2.2
+  }
+ },
+ "module_pcb_corner_radius_mm": 36.439,
+ "module_corner_to_inner_wall_mm": 0.561,
+ "receptacle_behind_inner_wall_face_mm": 0.35,
+ "module_vs_enclosure_mm3": {
+  "carrier PCB": 0.0,
+  "SuperMini PCB": 0.0,
+  "female header L": 0.0,
+  "female header R": 0.0,
+  "pin spacer L": 0.0,
+  "pin spacer R": 0.0,
+  "USB-C receptacle": 0.0
+ },
+ "watertight": {
+  "base": true,
+  "lid": true
+ }
+}

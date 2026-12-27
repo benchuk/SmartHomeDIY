@@ -1,0 +1,103 @@
+{
+ "A_status_led_on_5V": {
+  "revC_no_status_led": {
+   "V5_min_V": 4.9589,
+   "V5_ripple_quiet_mVpp": 21.12,
+   "V5_ripple_during_IR_burst_mVpp": 90.97,
+   "V3V3_ripple_mVpp": 0.663,
+   "TSOP_VS_ripple_quiet_mVpp": 2.82,
+   "TSOP_VS_ripple_total_mVpp": 2.841,
+   "IR_LED_on_current_mean_mA": 65.09,
+   "IR_LED_on_current_min_mA": 5.17
+  },
+  "revD_led_full_white_60mA": {
+   "V5_min_V": 4.9457,
+   "V5_ripple_quiet_mVpp": 24.2,
+   "V5_ripple_during_IR_burst_mVpp": 99.36,
+   "V3V3_ripple_mVpp": 0.675,
+   "TSOP_VS_ripple_quiet_mVpp": 2.837,
+   "TSOP_VS_ripple_total_mVpp": 2.861,
+   "IR_LED_on_current_mean_mA": 64.94,
+   "IR_LED_on_current_min_mA": 5.01
+  },
+  "revD_led_firmware_cap_15mA": {
+   "V5_min_V": 4.9584,
+   "V5_ripple_quiet_mVpp": 20.46,
+   "V5_ripple_during_IR_burst_mVpp": 88.82,
+   "V3V3_ripple_mVpp": 0.666,
+   "TSOP_VS_ripple_quiet_mVpp": 2.824,
+   "TSOP_VS_ripple_total_mVpp": 2.846,
+   "IR_LED_on_current_mean_mA": 65.07,
+   "IR_LED_on_current_min_mA": 5.08
+  },
+  "_deltas_full_white_vs_revC": {
+   "IR_LED_current_change_pct": -0.23,
+   "TSOP_VS_extra_ripple_mVpp": 0.02,
+   "V5_min_change_mV": -13.2
+  },
+  "_assumptions": {
+   "pwm_freq_Hz": 2000.0,
+   "duty": 0.5,
+   "cable": "0.25 ohm + 1 uH",
+   "board_feed": "routed Rev C track model",
+   "status_led_track": "30 mOhm + 15 nH",
+   "IR_burst": "38 kHz carrier, 0.5-2.5 ms envelope, 8 x TSAL6400 with 56 ohm"
+  }
+ },
+ "B_data_edge": {
+  "edge_ahct_330": {
+   "label": "SN74AHCT1G125 at 5 V -> 330R -> DIN, LED VDD 5.0 V (Rev D)",
+   "V_high_at_DIN_V": 5.0,
+   "VIH_V": 3.5,
+   "margin_V": 1.5,
+   "rise_10_90_ns": 5.8,
+   "delay_to_VIH_ns": 4.6,
+   "passes": true
+  },
+  "edge_direct_3v3": {
+   "label": "ESP32-C3 GPIO 3.3 V direct -> 330R -> DIN, LED VDD 5.0 V",
+   "V_high_at_DIN_V": 3.3,
+   "VIH_V": 3.5,
+   "margin_V": -0.2,
+   "rise_10_90_ns": 6.4,
+   "delay_to_VIH_ns": null,
+   "passes": false
+  },
+  "edge_direct_3v3_vbuslow": {
+   "label": "GPIO 3.3 V direct, VBUS low 4.75 V",
+   "V_high_at_DIN_V": 3.3,
+   "VIH_V": 3.325,
+   "margin_V": -0.025,
+   "rise_10_90_ns": 6.4,
+   "delay_to_VIH_ns": null,
+   "passes": false
+  },
+  "edge_diode_vdd": {
+   "label": "GPIO 3.3 V, LED VDD via diode 4.3 V (VIH 3.01 V)",
+   "V_high_at_DIN_V": 3.3,
+   "VIH_V": 3.01,
+   "margin_V": 0.29,
+   "rise_10_90_ns": 6.4,
+   "delay_to_VIH_ns": 8.0,
+   "passes": false
+  },
+  "edge_diode_vdd_vbushigh": {
+   "label": "GPIO 3.3 V, diode trick at VBUS 5.25 V (VIH 3.26 V)",
+   "V_high_at_DIN_V": 3.3,
+   "VIH_V": 3.255,
+   "margin_V": 0.045,
+   "rise_10_90_ns": 6.4,
+   "delay_to_VIH_ns": 12.8,
+   "passes": false
+  },
+  "edge_diode_vdd_gpio_min": {
+   "label": "GPIO at spec minimum VOH 0.8*VDD = 2.64 V, diode trick",
+   "V_high_at_DIN_V": 2.64,
+   "VIH_V": 3.01,
+   "margin_V": -0.37,
+   "rise_10_90_ns": 6.4,
+   "delay_to_VIH_ns": null,
+   "passes": false
+  }
+ }
+}

@@ -1,0 +1,67 @@
+segments touching old pads of moved parts: 41
+keepout/edge conflict: V3V3 (99.59, 113.526)->(99.59, 113.797)
+keepout/edge conflict: V3V3 (99.611029, 113.509744)->(99.606256, 113.509744)
+keepout/edge conflict: V3V3 (99.606256, 113.509744)->(99.59, 113.526)
+keepout/edge conflict: V3V3 (99.611029, 109.928178)->(99.611029, 113.509744)
+keepout/edge conflict: V3V3 (102.990635, 106.542323)->(99.611029, 109.928178)
+keepout/edge conflict: GND (105.320972, 117.176056)->(105.190649, 117.376351)
+keepout/edge conflict: V5 (104.0875, 113.037531)->(104.0875, 111.0)
+keepout/edge conflict: V5 (93.671373, 115.278658)->(97.95, 111.0)
+keepout/edge conflict: V5 (97.95, 111.0)->(104.0875, 111.0)
+keepout/edge conflict: V5 (106.328627, 115.278658)->(104.0875, 113.037531)
+keepout/edge conflict: V5 (104.0875, 108.0005)->(104.0875, 111.0)
+keepout/edge conflict: DRAIN_A (104.598368, 110.158556)->(102.805725, 108.419325)
+keepout/edge conflict: DRAIN_A (107.39391, 110.437222)->(104.598368, 110.158556)
+conflict: GND segment (107.346263, 109.628508)->(107.202787, 109.559922) vs C3.1
+conflict: GND segment (107.202787, 109.559922)->(107.201081, 109.562329) vs C3.1
+conflict: GND segment (107.201081, 109.562329)->(105.9125, 110.844464) vs C3.1
+conflict: V5 segment (93.671373, 115.278658)->(97.95, 111.0) vs U1.1
+conflict: V5 segment (109.390758, 109.906231)->(109.390758, 109.908758) vs C3.2
+conflict: V5 segment (106.328627, 115.278658)->(104.0875, 113.037531) vs U1.9
+conflict: V5 segment (109.390758, 109.908758)->(109.41, 109.928) vs C3.2
+conflict: V5 segment (107.991736, 108.104405)->(109.390758, 109.906231) vs C3.2
+conflict: DRAIN_B segment (91.028734, 119.362938)->(92.384156, 120.837174) vs U1.3
+conflict: DRAIN_B segment (86.184251, 119.487435)->(91.028734, 119.362938) vs R6.1
+conflict: DRAIN_B segment (92.372, 121.735)->(92.371608, 121.735237) vs U1.4
+conflict: DRAIN_B segment (92.371608, 121.735237)->(93.557675, 122.931816) vs U1.4
+conflict: DRAIN_B segment (92.384156, 120.837174)->(92.372, 121.735) vs U1.3
+conflict: DRAIN_B segment (92.384156, 120.837174)->(92.372, 121.735) vs U1.4
+conflict: DRAIN_B segment (108.687814, 123.09079)->(109.986685, 121.543502) vs U1.12
+conflict: DRAIN_B segment (93.557675, 122.931816)->(108.687814, 123.09079) vs U1.4
+conflict: DRAIN_B segment (93.557675, 122.931816)->(108.687814, 123.09079) vs U1.12
+conflict: D7_ANODE segment (107.447976, 121.554976)->(107.628392, 121.735237) vs U1.11
+conflict: D7_ANODE segment (107.447976, 121.554976)->(107.628392, 121.735237) vs U1.12
+conflict: D7_ANODE segment (107.447976, 117.981005)->(107.447976, 121.554976) vs U1.10
+conflict: D7_ANODE segment (107.447976, 117.981005)->(107.447976, 121.554976) vs U1.11
+conflict: D7_ANODE segment (107.447976, 117.981005)->(107.447976, 121.554976) vs U1.12
+conflict: D6_ANODE segment (92.302024, 117.981005)->(92.177024, 117.981005) vs U1.2
+conflict: D6_ANODE segment (91.927024, 117.981005)->(91.802024, 117.981005) vs U1.2
+conflict: D6_ANODE segment (92.052024, 117.981005)->(91.927024, 117.981005) vs U1.2
+conflict: D6_ANODE segment (91.802024, 117.981005)->(91.677024, 117.981005) vs U1.2
+conflict: D6_ANODE segment (91.115239, 117.981005)->(90.530895, 117.981005) vs U1.2
+conflict: D6_ANODE segment (92.177024, 117.981005)->(92.052024, 117.981005) vs U1.2
+conflict: D6_ANODE segment (92.427024, 117.981005)->(92.302024, 117.981005) vs U1.2
+conflict: D6_ANODE segment (92.552024, 117.981005)->(92.427024, 117.981005) vs U1.2
+conflict: D6_ANODE segment (91.677024, 117.981005)->(91.552024, 117.981005) vs U1.2
+conflict: D6_ANODE segment (91.552024, 117.981005)->(91.115239, 117.981005) vs U1.2
+nets to repair: D6_ANODE,D7_ANODE,DRAIN_A,DRAIN_B,GND,IR_RX,IR_TX,V3V3,V5
+pruned dangling items: 42
+routed V5: 4 segments, 0 via(s), 210 cells
+routed V5: 2 segments, 0 via(s), 28 cells
+routed V5: 1 segments, 0 via(s), 47 cells
+routed V5: 3 segments, 0 via(s), 57 cells
+routed V5: 2 segments, 1 via(s), 61 cells
+routed GND: 1 segments, 0 via(s), 17 cells
+routed V3V3: 5 segments, 1 via(s), 309 cells
+routed IR_RX: 7 segments, 0 via(s), 204 cells
+routed IR_RX: 6 segments, 0 via(s), 190 cells
+routed IR_TX: 7 segments, 1 via(s), 175 cells
+routed IR_TX: 3 segments, 1 via(s), 88 cells
+routed D6_ANODE: 2 segments, 0 via(s), 87 cells
+routed D7_ANODE: 4 segments, 0 via(s), 98 cells
+routed DRAIN_A: 3 segments, 0 via(s), 185 cells
+routed DRAIN_B: 3 segments, 0 via(s), 170 cells
+routed DRAIN_B: 3 segments, 0 via(s), 156 cells
+routed DRAIN_B: 5 segments, 1 via(s), 331 cells
+failed: []
+removed 94 segs 8 vias; added 61 segs 5 vias

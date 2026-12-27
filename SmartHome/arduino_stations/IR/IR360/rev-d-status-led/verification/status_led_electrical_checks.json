@@ -1,0 +1,116 @@
+{
+ "current_budget_5V": {
+  "IR_LEDs_8x_peak_mA": 521.0,
+  "IR_LED_each_mA_spice": 65.09,
+  "IR_LED_each_mA_hand_calc": 62.5,
+  "ESP32C3_wifi_tx_peak_mA": 350,
+  "ESP32C3_typ_mA": 80,
+  "TSOP38438_mA": 0.35,
+  "SN74AHCT1G125_mA": 0.01,
+  "status_LED_full_white_uncapped_mA": 61,
+  "status_LED_full_white_capped_mA": 16.1,
+  "status_LED_per_animation_mA": {
+   "boot": {
+    "avg_mA": 3.77,
+    "peak_mA": 16.06
+   },
+   "standby": {
+    "avg_mA": 2.71,
+    "peak_mA": 5.39
+   },
+   "ir_receive": {
+    "avg_mA": 1.79,
+    "peak_mA": 9.0
+   },
+   "ir_transmit": {
+    "avg_mA": 3.57,
+    "peak_mA": 8.29
+   },
+   "learn": {
+    "avg_mA": 2.53,
+    "peak_mA": 7.67
+   },
+   "error": {
+    "avg_mA": 2.35,
+    "peak_mA": 6.02
+   },
+   "demo": {
+    "avg_mA": 2.85,
+    "peak_mA": 16.06
+   }
+  },
+  "worst_case_total_uncapped_mA": 932,
+  "worst_case_total_capped_mA": 887,
+  "status_LED_share_of_worst_case_capped_pct": 1.8,
+  "note": "IR bursts are milliseconds long (38 kHz carrier, ~33 % duty within marks), so the average draw is far lower; the 220 uF C1 covers the burst peaks."
+ },
+ "vbus": {
+  "V5_min_revC_V": 4.9589,
+  "V5_min_revD_full_white_V": 4.9457,
+  "V5_min_revD_capped_V": 4.9584,
+  "extra_drop_full_white_mV": -13.2,
+  "WS2812B_VDD_range_V": [
+   3.5,
+   5.3
+  ],
+  "model": "5.1 V source, cable 0.25 ohm + 1 uH, routed board track, IR burst + Wi-Fi base load"
+ },
+ "usb_c_cc": {
+  "note": "The ESP32-C3 SuperMini already has 5.1 kOhm pull-downs on CC1 and CC2, so any USB-C source (incl. C-to-C chargers) turns on VBUS. No extra CC resistors on the IR360 carrier. Without PD the sink may only assume USB default current (500 mA USB2 / 900 mA USB3) unless the source advertises 1.5 A or 3.0 A via its Rp; most phone chargers advertise 1.5-3 A. The SuperMini 5V pin is VBUS (before the BAT60J diode), so the status LED and IR LEDs see full VBUS.",
+  "default_usb2_limit_mA": 500,
+  "worst_case_peak_capped_mA": 887,
+  "verdict": "Use a charger that advertises >= 1.5 A (any modern USB-C charger). A laptop USB-A port at 500 mA is marginal only during full IR bursts with Wi-Fi TX; the bulk capacitor rides through the ms-long peaks."
+ },
+ "logic_levels": {
+  "ESP32C3_VOH_typ_V": 3.3,
+  "ESP32C3_VOH_min_V": 2.64,
+  "WS2812B_VIH_at_5V_V": 3.5,
+  "direct_3V3_margin_V": -0.2,
+  "direct_3V3_verdict": "FAIL (below 0.7*VDD; works on many parts by luck, not by spec)",
+  "diode_trick_VDD_V": 4.3,
+  "diode_trick_VIH_V": 3.01,
+  "diode_trick_margin_typ_V": 0.29,
+  "diode_trick_margin_worst_V": -0.37,
+  "AHCT_VIH_V": 2.0,
+  "AHCT_margin_typ_V": 1.3,
+  "AHCT_margin_worst_V": 0.64,
+  "AHCT_VOH_at_5V_V": ">=3.8 V at -8 mA (4.5 V supply); ~5.0 V into the LED input",
+  "AHCT_output_margin_over_WS2812B_VIH_V": 1.5,
+  "choice": "SN74AHCT1G125 at 5 V (U3), OE tied to GND, 330 ohm series (R14) at the output"
+ },
+ "timing": {
+  "bit_period_us": 1.25,
+  "T0H_us": "0.40 +/- 0.15",
+  "T1H_us": "0.80 +/- 0.15",
+  "AHCT_tpd_max_ns": 8.5,
+  "rise_10_90_at_DIN_ns": 5.8,
+  "delay_to_VIH_ns": 4.6,
+  "worst_pulse_width_distortion_ns": 14.3,
+  "tolerance_used_pct": 9.5,
+  "RMT_driver": "Adafruit_NeoPixel on ESP32-C3 uses the RMT peripheral (hardware timed, no Wi-Fi jitter)"
+ },
+ "thermal": {
+  "assumption_Rth_ja_C_per_W": 150,
+  "P_full_white_mW": 305.0,
+  "dT_full_white_C": 45.8,
+  "P_capped_full_white_mW": 80.0,
+  "dT_capped_C": 12.0,
+  "P_standby_breathing_avg_mW": 13.6,
+  "dT_standby_C": 2.03,
+  "note": "WS2812B datasheet allows up to ~+70..85 C ambient; capped worst case adds ~12 C, typical breathing adds about 2 C."
+ },
+ "brightness_limit": {
+  "STATUS_LED_MAX_BRIGHTNESS": 64,
+  "cap_pct": 25.1,
+  "why": "Current (15.1 mA vs 61 mA full white), heat and glare in a dark room; the light pipe makes 25 % look bright. Raise to 128 if the lid is in a bright room."
+ },
+ "data_resistor": {
+  "R14_ohm": 330,
+  "purpose": "Damps ringing/overshoot on the short trace, limits current into the LED input ESD diodes when the LED is unpowered or VBUS sags",
+  "power_mW": 0.0004
+ },
+ "decoupling": {
+  "C6": "100 nF at D9 VDD/VSS, < 3 mm from the pins",
+  "C7": "100 nF at U3 VCC"
+ }
+}

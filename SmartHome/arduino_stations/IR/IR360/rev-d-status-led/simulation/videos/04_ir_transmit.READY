@@ -1,0 +1,1 @@
+04_ir_transmit.mp4 ready: 12.02 s, H.264 yuv420p, 1280x960, 50 fps, 632 KB. Standby breathing -> IR transmit burst (3.2-4.7 s) -> breathing -> short burst (8.2-9.1 s) -> breathing. Same style as 02_standby_breathing (hero view, close-up inset, English label, timeline), toned-down glow, colours from the firmware state machine (host simulation).

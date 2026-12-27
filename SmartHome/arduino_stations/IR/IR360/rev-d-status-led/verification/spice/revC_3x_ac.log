@@ -1,0 +1,13 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * tsop filter ac (rev c, parasitics x3 (pessimistic))
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 701
+Note: Simulation executed from .control section 
+Note: vin: has no value, DC 0 assumed

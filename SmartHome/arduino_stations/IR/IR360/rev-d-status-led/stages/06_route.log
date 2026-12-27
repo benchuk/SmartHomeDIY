@@ -1,0 +1,7 @@
+segments touching old pads of moved parts: 0
+stale segment removed GND (109.0153, 109.9145)->(107.4153, 108.3145)
+nets to repair: GND
+pruned dangling items: 0
+routed GND: 1 segments, 0 via(s), 17 cells
+failed: []
+removed 1 segs 0 vias; added 1 segs 0 vias

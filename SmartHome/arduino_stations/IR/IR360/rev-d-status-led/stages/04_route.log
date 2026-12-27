@@ -1,0 +1,8 @@
+segments touching old pads of moved parts: 0
+dangling via removed GND (106.012, 112.45)
+dangling via removed DRAIN_B (114.118, 102.7)
+dangling via removed DRAIN_A (102.805725, 108.419325)
+nets to repair: DRAIN_A,DRAIN_B,GND
+pruned dangling items: 12
+failed: []
+removed 12 segs 3 vias; added 0 segs 0 vias

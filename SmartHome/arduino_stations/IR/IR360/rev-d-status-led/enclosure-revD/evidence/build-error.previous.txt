@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/ir360-review/rev-d-status-led/enclosure-revD/build_enclosure.FCMacro", line 302, in <module>
+    build()
+    ~~~~~^^
+  File "/workspace/ir360-review/rev-d-status-led/enclosure-revD/build_enclosure.FCMacro", line 58, in build
+    dimensions.setAlias(f'B{row}',name);cells[name]=f'B{row}'
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ValueError: Invalid alias

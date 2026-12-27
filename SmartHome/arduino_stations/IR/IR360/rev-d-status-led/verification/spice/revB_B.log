@@ -1,0 +1,19 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * ir360 board
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  5.89201e-04
+ Reference value :  1.25732e-03
+ Reference value :  1.93316e-03
+ Reference value :  2.60076e-03
+No. of Data Rows : 62894
+Note: Simulation executed from .control section 
+Warning: @m2[ib] only contains 0 points - interpolation is not performed unless there are at least as many points as the scale vector (62894)
+Warning: @m1[ib] only contains 0 points - interpolation is not performed unless there are at least as many points as the scale vector (62894)

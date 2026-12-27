@@ -1,0 +1,66 @@
+{
+ "log": [
+  "segments touching old pads of moved parts: 0",
+  "nets to repair: GND",
+  "pruned dangling items: 0",
+  "routed GND: 4 segments, 0 via(s), 41 cells",
+  "failed: []"
+ ],
+ "removed_segments": 0,
+ "removed_vias": 0,
+ "new_segments": [
+  {
+   "a": [
+    110.0153,
+    111.2145
+   ],
+   "b": [
+    110.0153,
+    112.8145
+   ],
+   "w": 0.4,
+   "layer": "F.Cu",
+   "net": "GND"
+  },
+  {
+   "a": [
+    110.0153,
+    112.8145
+   ],
+   "b": [
+    110.4153,
+    113.2145
+   ],
+   "w": 0.4,
+   "layer": "F.Cu",
+   "net": "GND"
+  },
+  {
+   "a": [
+    110.4153,
+    113.2145
+   ],
+   "b": [
+    111.8153,
+    113.2145
+   ],
+   "w": 0.4,
+   "layer": "F.Cu",
+   "net": "GND"
+  },
+  {
+   "a": [
+    111.8153,
+    113.2145
+   ],
+   "b": [
+    112.4153,
+    112.6145
+   ],
+   "w": 0.4,
+   "layer": "F.Cu",
+   "net": "GND"
+  }
+ ],
+ "new_vias": []
+}

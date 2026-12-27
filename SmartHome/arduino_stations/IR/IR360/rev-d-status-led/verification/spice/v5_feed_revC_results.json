@@ -1,0 +1,24 @@
+{
+ "revB": {
+  "avg_track_len_to_LED_resistors_mm": 34.4,
+  "track_len_to_C1_mm": 42.6,
+  "V5_leds_min_V": 4.9677,
+  "V5_leds_ripple_mVpp": 73.98,
+  "V5_module_pin_min_V": 4.9775,
+  "V3V3_ripple_mVpp": 0.5
+ },
+ "revC": {
+  "avg_track_len_to_LED_resistors_mm": 57.1,
+  "track_len_to_C1_mm": 62.72,
+  "V5_leds_min_V": 4.9589,
+  "V5_leds_ripple_mVpp": 76.73,
+  "V5_module_pin_min_V": 4.9779,
+  "V3V3_ripple_mVpp": 0.483
+ },
+ "_assumptions": {
+  "track_ohm_per_mm": 0.001,
+  "track_nH_per_mm": 0.7,
+  "cable": "0.25 ohm + 1 uH (as earlier model)",
+  "load": "8 LED channels, 56 ohm, IR burst envelope from the earlier model"
+ }
+}
